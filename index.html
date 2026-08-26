@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Interactive Guide · Abbreviations & Clinical Pearls</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f0f5fb;
+            color: #1a2639;
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 36px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.2);
+            overflow: hidden;
+            padding: 2rem 2.2rem 2.5rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid #d0e2f2;
+            padding-bottom: 0.7rem;
+            margin-bottom: 2rem;
+        }
+        h1 i {
+            color: #1e6f9f;
+            font-size: 2rem;
+        }
+        .badge-update {
+            background: #e6f0fc;
+            color: #1a5c8a;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-left: 12px;
+            white-space: nowrap;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #eef5fa;
+            padding-bottom: 0.5rem;
+        }
+        .section-title i {
+            color: #2a7faa;
+            width: 1.8rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 6px 18px rgba(0, 20, 40, 0.05);
+            border: 1px solid #e6edf5;
+            margin-bottom: 2rem;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 2rem;
+        }
+        @media (max-width: 950px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+            .app-container {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            margin: 1rem 0;
+        }
+        th {
+            background: #e4eef9;
+            color: #0b2b4a;
+            font-weight: 600;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #eaeff5;
+            vertical-align: top;
+            font-size: 0.92rem;
+        }
+        .badge-frequency {
+            background: #dbeafe;
+            color: #1e4b6e;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .highlight {
+            font-weight: 700;
+            color: #003057;
+        }
+        .treatment-effectiveness {
+            background: #f5faff;
+            border-left: 5px solid #2a7faa;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0 14px 14px 0;
+            margin: 0.7rem 0;
+        }
+        .effect-meter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .meter-bar {
+            height: 8px;
+            background: #e0e9f3;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 180px;
+            overflow: hidden;
+        }
+        .meter-fill {
+            height: 100%;
+            background: #1e6f9f;
+            border-radius: 12px;
+        }
+        .who-group {
+            background: #f7faff;
+            border-left: 5px solid #2a7faa;
+            padding: 0.6rem 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0 14px 14px 0;
+            font-size: 0.98rem;
+        }
+        .who-group strong {
+            color: #0b3b5a;
+            display: inline-block;
+            min-width: 90px;
+        }
+        .group-label {
+            background: #d4e3f0;
+            padding: 0.1rem 0.65rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1a4e70;
+            margin-right: 8px;
+        }
+        .selector-group {
+            margin: 1.2rem 0 0.6rem;
+        }
+        .selector-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1f3b54;
+            font-size: 1rem;
+        }
+        .selector-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 40px;
+            border: 2px solid #dae6f2;
+            background: white;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0b2b4a;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%231a5c8a" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .selector-group select:focus {
+            outline: none;
+            border-color: #1e6f9f;
+            box-shadow: 0 0 0 4px rgba(30, 111, 159, 0.15);
+        }
+        .treatment-output {
+            background: #eaf2fa;
+            padding: 1.2rem 1.5rem;
+            border-radius: 22px;
+            margin-top: 1.3rem;
+            border-left: 6px solid #1e6f9f;
+            transition: 0.2s;
+            font-size: 0.97rem;
+        }
+        .treatment-output h4 {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1f5277;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .treatment-output p {
+            margin-bottom: 0.5rem;
+        }
+        .risk-tag {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            background: #d5e4f2;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .note-box {
+            background: #f0f6fd;
+            border-radius: 18px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.3rem;
+            font-size: 0.95rem;
+            border: 1px solid #dae6f2;
+        }
+        .procedure-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 700px) {
+            .procedure-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .procedure-item {
+            background: #f7fbff;
+            border-radius: 22px;
+            padding: 1.3rem 1.3rem 1.1rem;
+            border: 1px solid #e3edf7;
+        }
+        .procedure-item h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f3d5e;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .indication {
+            background: #dce8f5;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-block;
+            margin: 8px 0;
+            color: #1a4e70;
+        }
+        .highlight-box {
+            background: #eef5fa;
+            border-radius: 16px;
+            padding: 0.4rem 0.9rem;
+            margin-top: 10px;
+            font-size: 0.88rem;
+        }
+        .red-highlight {
+            background: #f5ecea;
+            border-radius: 16px;
+            padding: 0.4rem 0.9rem;
+            margin-top: 10px;
+            font-size: 0.88rem;
+        }
+        .discrepancy-box {
+            background: #fefbf3;
+            border: 1px solid #f0e2c8;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 1.2rem;
+        }
+        .discrepancy-item {
+            background: white;
+            border-radius: 18px;
+            padding: 1rem 1.3rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #f0e5d2;
+        }
+        .discrepancy-item h4 {
+            color: #8a5a2b;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .osa-highlight {
+            background: #fff4e5;
+            border-left: 6px solid #f0a04b;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            margin: 1rem 0;
+        }
+        .osa-treatment-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+        .osa-treatment-item {
+            background: white;
+            border: 1px solid #f0d3a8;
+            border-radius: 16px;
+            padding: 0.7rem 1rem;
+            flex: 1 1 200px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .callout {
+            background: #e8f0fe;
+            border-radius: 18px;
+            padding: 1rem 1.5rem;
+            margin: 1.2rem 0;
+            color: #1a4b70;
+        }
+        .abbr-table {
+            background: #fbfdff;
+            border-radius: 22px;
+            padding: 1.2rem;
+            border: 1px solid #d0e2f2;
+            margin: 1rem 0;
+        }
+        .abbr-table td {
+            border-bottom: 1px solid #eef3f9;
+            padding: 0.5rem 0.8rem;
+        }
+        .summary-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #1f3b54;
+            padding-top: 0.6rem;
+        }
+        .summary-line span {
+            background: #f5faff;
+            padding: 0.25rem 0.9rem;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <h1>
+        <i class="fas fa-lungs"></i> PH Guidelines & Clinical Pearls
+        <span class="badge-update"><i class="far fa-calendar-alt"></i> 2022 ESC/ERS + Abbreviations</span>
+    </h1>
+
+    <!-- ABBREVIATIONS SECTION (explicit) -->
+    <div class="card" style="background: #f8fdff;">
+        <div class="section-title"><i class="fas fa-book-open"></i> All Abbreviations Explained</div>
+        <div class="abbr-table">
+            <table style="margin:0; box-shadow:none; background:transparent;">
+                <tr><th style="width:25%;">Abbreviation</th><th>Full term / meaning</th></tr>
+                <tr><td><strong>6MWD</strong></td><td>6-minute walk distance – exercise capacity measure</td></tr>
+                <tr><td><strong>AHI</strong></td><td>Apnea–Hypopnea Index – OSA severity (events per hour)</td></tr>
+                <tr><td><strong>BMI</strong></td><td>Body Mass Index</td></tr>
+                <tr><td><strong>BPA</strong></td><td>Balloon Pulmonary Angioplasty – intervention for CTEPH</td></tr>
+                <tr><td><strong>CHD</strong></td><td>Congenital Heart Disease</td></tr>
+                <tr><td><strong>COPD</strong></td><td>Chronic Obstructive Pulmonary Disease</td></tr>
+                <tr><td><strong>CPAP</strong></td><td>Continuous Positive Airway Pressure – OSA therapy</td></tr>
+                <tr><td><strong>CTD</strong></td><td>Connective Tissue Disease (e.g., scleroderma, SLE)</td></tr>
+                <tr><td><strong>CTEPH</strong></td><td>Chronic Thromboembolic Pulmonary Hypertension</td></tr>
+                <tr><td><strong>CTEPD</strong></td><td>Chronic Thromboembolic Pulmonary Disease (without PH at rest)</td></tr>
+                <tr><td><strong>ERA</strong></td><td>Endothelin Receptor Antagonist (e.g., macitentan, ambrisentan)</td></tr>
+                <tr><td><strong>ESC/ERS</strong></td><td>European Society of Cardiology / European Respiratory Society</td></tr>
+                <tr><td><strong>HFpEF</strong></td><td>Heart Failure with preserved Ejection Fraction</td></tr>
+                <tr><td><strong>HFrEF</strong></td><td>Heart Failure with reduced Ejection Fraction</td></tr>
+                <tr><td><strong>HIV</strong></td><td>Human Immunodeficiency Virus</td></tr>
+                <tr><td><strong>ILD</strong></td><td>Interstitial Lung Disease</td></tr>
+                <tr><td><strong>LA</strong></td><td>Left Atrium</td></tr>
+                <tr><td><strong>LHD</strong></td><td>Left Heart Disease</td></tr>
+                <tr><td><strong>mPAP</strong></td><td>mean Pulmonary Artery Pressure (normal ≤20 mmHg)</td></tr>
+                <tr><td><strong>NIV</strong></td><td>Non-Invasive Ventilation</td></tr>
+                <tr><td><strong>NT‑proBNP</strong></td><td>N-terminal pro-B-type Natriuretic Peptide – cardiac stress marker</td></tr>
+                <tr><td><strong>OHS</strong></td><td>Obesity Hypoventilation Syndrome</td></tr>
+                <tr><td><strong>OSA</strong></td><td>Obstructive Sleep Apnea</td></tr>
+                <tr><td><strong>PAH</strong></td><td>Pulmonary Arterial Hypertension (Group 1)</td></tr>
+                <tr><td><strong>PAWP</strong></td><td>Pulmonary Artery Wedge Pressure (≤15 mmHg pre-capillary)</td></tr>
+                <tr><td><strong>PDE5i</strong></td><td>Phosphodiesterase-5 inhibitor (e.g., sildenafil, tadalafil)</td></tr>
+                <tr><td><strong>PEA</strong></td><td>Pulmonary Endarterectomy – surgical cure for CTEPH</td></tr>
+                <tr><td><strong>PH</strong></td><td>Pulmonary Hypertension</td></tr>
+                <tr><td><strong>PVR</strong></td><td>Pulmonary Vascular Resistance (normal <2 Wood units)</td></tr>
+                <tr><td><strong>RA</strong></td><td>Right Atrium</td></tr>
+                <tr><td><strong>RAP</strong></td><td>Right Atrial Pressure</td></tr>
+                <tr><td><strong>RHC</strong></td><td>Right Heart Catheterization – definitive hemodynamic test</td></tr>
+                <tr><td><strong>RV</strong></td><td>Right Ventricle</td></tr>
+                <tr><td><strong>RVSP</strong></td><td>Right Ventricular Systolic Pressure – estimated on echo</td></tr>
+                <tr><td><strong>TAPSE</strong></td><td>Tricuspid Annular Plane Systolic Excursion – RV function</td></tr>
+                <tr><td><strong>TR</strong></td><td>Tricuspid Regurgitation</td></tr>
+                <tr><td><strong>V/Q scan</strong></td><td>Ventilation/Perfusion lung scan – screens for CTEPH</td></tr>
+                <tr><td><strong>VKA</strong></td><td>Vitamin K Antagonist (warfarin)</td></tr>
+            </table>
+        </div>
+        <p style="font-size:0.85rem; color:#4a627a;"><i class="fas fa-lightbulb"></i> Bookmark this section for quick reference while reading the guidelines.</p>
+    </div>
+
+    <!-- INTERACTIVE WHO + TREATMENT (core app) -->
+    <div class="grid-2col" style="margin-bottom: 2rem;">
+        <div class="card">
+            <div class="card-title"><i class="fas fa-sitemap"></i> WHO Groups 1–5</div>
+            <div class="who-group"><span class="group-label">Group 1</span> <strong>PAH</strong> idiopathic, heritable, CTD, HIV, portal HTN, CHD</div>
+            <div class="who-group"><span class="group-label">Group 2</span> <strong>PH-LHD</strong> HFrEF, HFpEF, valvular</div>
+            <div class="who-group"><span class="group-label">Group 3</span> <strong>PH-lung</strong> COPD, ILD, OSA/hypoventilation</div>
+            <div class="who-group"><span class="group-label">Group 4</span> <strong>CTEPH/CTEPD</strong> chronic thromboembolic</div>
+            <div class="who-group"><span class="group-label">Group 5</span> <strong>Unclear/multifactorial</strong> sarcoidosis, metabolic</div>
+            <div class="note-box"><i class="fas fa-arrow-right"></i> <strong>Hemodynamic:</strong> mPAP >20 mmHg, PVR >2 WU, PAWP ≤15 mmHg (pre-capillary).</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><i class="fas fa-stethoscope"></i> Treatment by Etiology</div>
+            <div class="selector-group">
+                <label for="etiologySelect"><i class="fas fa-notes-medical"></i> Select patient group / etiology:</label>
+                <select id="etiologySelect">
+                    <option value="group1">Group 1 – PAH (idiopathic/heritable/CTD...)</option>
+                    <option value="group2">Group 2 – PH due to left heart disease</option>
+                    <option value="group3">Group 3 – PH due to lung disease / OSA</option>
+                    <option value="group4">Group 4 – CTEPH (chronic thromboembolic)</option>
+                    <option value="group5">Group 5 – Unclear / multifactorial</option>
+                </select>
+            </div>
+            <div id="treatmentDisplay" class="treatment-output"></div>
+            <div class="note-box"><i class="fas fa-info-circle"></i> General measures: diuretics, oxygen, supervised rehab.</div>
+        </div>
+    </div>
+
+    <!-- FREQUENCY AND EFFECTIVENESS TABLE -->
+    <div class="card">
+        <div class="section-title"><i class="fas fa-percentage"></i> Frequencies & Treatment Effectiveness</div>
+        <div style="overflow-x:auto;">
+        <table>
+            <thead><tr><th>WHO Group</th><th>Estimated Frequency</th><th>PAH‑targeted therapy effectiveness</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Group 1 (PAH)</strong></td><td><span class="badge-frequency">~30–40%</span> of referrals</td><td><div class="treatment-effectiveness">Good–excellent with modern combos<div class="effect-meter"><div class="meter-bar"><div class="meter-fill" style="width:82%"></div></div></div></div></td></tr>
+                <tr><td><strong>Group 2 (PH-LHD)</strong></td><td><span class="badge-frequency">~40–50%</span> overall PH</td><td>PAH drugs not indicated; treat HF<div class="effect-meter"><div class="meter-bar"><div class="meter-fill" style="width:25%"></div></div></div></td></tr>
+                <tr><td><strong>Group 3 (PH-lung/OSA)</strong></td><td><span class="badge-frequency">~15–25%</span> of PH</td><td>PAH drugs limited; treat lung/OSA<div class="effect-meter"><div class="meter-bar"><div class="meter-fill" style="width:30%"></div></div></div></td></tr>
+                <tr><td><strong>Group 4 (CTEPH)</strong></td><td><span class="badge-frequency">~5–10%</span></td><td>Potentially curative (PEA/BPA)<div class="effect-meter"><div class="meter-bar"><div class="meter-fill" style="width:80%"></div></div></div></td></tr>
+                <tr><td><strong>Group 5</strong></td><td><span class="badge-frequency">~2–5%</span></td><td>Variable; expert center<div class="effect-meter"><div class="meter-bar"><div class="meter-fill" style="width:35%"></div></div></div></td></tr>
+            </tbody>
+        </table>
+        </div>
+        <div class="footnote"><i class="fas fa-info-circle"></i> OSA frequently contributes to Group 3 PH and overlaps with Group 2 (obesity/hypoventilation).</div>
+    </div>
+
+    <!-- OSA DEDICATED SECTION -->
+    <div class="card" style="border-left: 6px solid #f0a04b;">
+        <div class="section-title"><i class="fas fa-moon"></i> OSA & Pulmonary Hypertension</div>
+        <div class="osa-highlight">
+            <h3 style="color:#9b5e1f;"><i class="fas fa-exclamation-circle"></i> Why OSA matters</h3>
+            <p>OSA causes intermittent hypoxia, hypercapnia, sympathetic activation → pulmonary vasoconstriction and remodeling. Classified under Group 3, but often coexists with obesity‑hypoventilation and HFpEF. Untreated OSA worsens right heart function and increases mortality.</p>
+            <p style="margin-top:8px;"><strong>Prevalence:</strong> 20–40% of OSA patients may have mild‑moderate PH. In PH cohorts, OSA present in 20–30% (especially obese).</p>
+        </div>
+        <div style="margin:1.5rem 0;">
+            <h3 style="font-weight:700; color:#2a4b6e;"><i class="fas fa-search"></i> How to sort it out</h3>
+            <ul style="margin-left:1.5rem;">
+                <li><strong>Suspect:</strong> snoring, apneas, daytime sleepiness, obesity, nocturnal desaturations.</li>
+                <li><strong>Screening:</strong> STOP‑BANG, Epworth, overnight oximetry, polysomnography.</li>
+                <li><strong>PH assessment:</strong> echo (RVSP), RHC if PH suspected (mPAP >20 mmHg).</li>
+                <li><strong>Note:</strong> Many OSA patients have only mild PH; severe PH suggests coexisting CTEPH, left heart disease, or PAH.</li>
+            </ul>
+        </div>
+        <div style="background:#faf7f0; border-radius:22px; padding:1.3rem 1.5rem;">
+            <h3 style="color:#4d3d1f;"><i class="fas fa-prescription-bottle"></i> Treatment strategy</h3>
+            <div class="osa-treatment-list">
+                <div class="osa-treatment-item"><i class="fas fa-wind"></i> <strong>CPAP</strong> – first-line; often reverses mild PH.</div>
+                <div class="osa-treatment-item"><i class="fas fa-weight"></i> <strong>Weight loss</strong> – bariatric if needed.</div>
+                <div class="osa-treatment-item"><i class="fas fa-bed"></i> <strong>Positional therapy / oral appliance</strong></div>
+                <div class="osa-treatment-item"><i class="fas fa-lungs"></i> <strong>Oxygen</strong> – if persistent hypoxemia.</div>
+                <div class="osa-treatment-item"><i class="fas fa-heart"></i> <strong>Treat comorbidities</strong> – HF, HTN.</div>
+                <div class="osa-treatment-item"><i class="fas fa-notes-medical"></i> <strong>PAH therapy</strong> – only if severe pre‑capillary after CPAP (expert center).</div>
+            </div>
+            <p style="margin-top:12px; background:#fcf3e4; padding:0.5rem 1rem; border-radius:30px;"><i class="fas fa-chart-line"></i> CPAP can lower mPAP by 3–8 mmHg in responders.</p>
+        </div>
+    </div>
+
+    <!-- ECHO & ANGIOGRAPHY + DISCREPANCY -->
+    <div class="card">
+        <div class="section-title"><i class="fas fa-heartbeat"></i> Echo & Pulmonary Angiography</div>
+        <div class="procedure-grid">
+            <div class="procedure-item">
+                <h4><i class="fas fa-ultrasound"></i> Echocardiography</h4>
+                <span class="indication"><i class="fas fa-flag"></i> First‑line screening</span>
+                <ul><li>Estimates RVSP via TR jet; accuracy depends on window.</li><li>Assesses RV, RA, TAPSE, eccentricity.</li><li>Probability categories, not definitive.</li></ul>
+            </div>
+            <div class="procedure-item">
+                <h4><i class="fas fa-x-ray"></i> Pulmonary Angiography</h4>
+                <span class="indication"><i class="fas fa-exclamation-triangle"></i> CTEPH work‑up</span>
+                <ul><li>Defines anatomy, perfusion defects, thromboembolic lesions.</li><li>Gold standard for CTEPH: webs, bands, stenoses.</li><li>Direct pressure measurement (RHC).</li></ul>
+            </div>
+        </div>
+
+        <div class="discrepancy-box">
+            <h3 style="font-size:1.3rem; color:#5a3e1b;"><i class="fas fa-exclamation-triangle"></i> Why echo and angiography may disagree</h3>
+            <div class="discrepancy-item"><h4>1. Modality fundamentals</h4><p>Echo estimates velocity; angiography measures pressure/anatomy. High RVSP can be due to TR, RAP error, or poor alignment.</p></div>
+            <div class="discrepancy-item"><h4>2. CTEPH / chronic thromboembolic disease</h4><p>Echo suggests PH but cannot identify webs/bands. Angiography reveals proximal/distal obstructions.</p></div>
+            <div class="discrepancy-item"><h4>3. Left heart disease & post‑capillary</h4><p>High RVSP on echo with diastolic dysfunction; angiography/RHC with PAWP differentiates.</p></div>
+            <div class="discrepancy-item"><h4>4. Parenchymal lung disease & OSA</h4><p>Echo overestimates in COPD/OSA due to poor windows; angiography may appear normal in hypoxic vasoconstriction.</p></div>
+            <div class="discrepancy-item"><h4>5. PAH – small vessel disease</h4><p>PAH affects small arterioles; conventional angiography often looks normal/mild pruning while echo shows severe PH.</p></div>
+            <div class="discrepancy-item"><h4>6. Technical & patient factors</h4><p>Obesity, tachycardia, operator experience affect echo. Low‑flow states may underestimate PA pressure.</p></div>
+        </div>
+        <div class="callout"><i class="fas fa-stethoscope"></i> When discrepancies occur: perform RHC, V/Q scan if CTEPH suspected, and CT angiography.</div>
+    </div>
+
+    <hr style="border-top:2px solid #dde9f3; margin:1.5rem 0;">
+    <div class="summary-line">
+        <span><i class="fas fa-chevron-circle-right"></i> <strong>PAH:</strong> early combo ERA+PDE5i, escalate by risk</span>
+        <span><i class="fas fa-chevron-circle-right"></i> <strong>OSA/Group 3:</strong> CPAP & weight loss first</span>
+        <span><i class="fas fa-chevron-circle-right"></i> <strong>Group 4:</strong> anticoagulation, PEA/BPA</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const select = document.getElementById('etiologySelect');
+        const display = document.getElementById('treatmentDisplay');
+
+        const treatmentMap = {
+            group1: {
+                title: 'PAH (Group 1) – targeted therapy',
+                lines: [
+                    '<span class="highlight">Initial:</span> Combination of ERA (macitentan) + PDE5i (tadalafil).',
+                    '<span class="highlight">High‑risk:</span> Add parenteral prostacyclin.',
+                    'Supportive: diuretics, oxygen, supervised rehabilitation.',
+                    'Risk reassessment every 3‑6 months.'
+                ],
+                extra: 'Dynamic risk: WHO-FC, 6MWD, NT‑proBNP, hemodynamics'
+            },
+            group2: {
+                title: 'PH due to left heart disease (Group 2)',
+                lines: [
+                    '<span class="highlight">Cornerstone:</span> Optimize left heart/valvular disease.',
+                    'PAH‑specific vasodilators <strong>not</strong> routinely recommended.',
+                    'Consider PH center if severe and unexplained.'
+                ],
+                extra: null
+            },
+            group3: {
+                title: 'PH due to lung disease/OSA (Group 3)',
+                lines: [
+                    '<span class="highlight">Primary:</span> Treat underlying lung disease/OSA: CPAP, oxygen, bronchodilators.',
+                    'Pulmonary rehabilitation encouraged.',
+                    'Selected severe ILD‑PH: consider PDE5i.',
+                    'OSA‑PH: CPAP may reverse mild PH; avoid PAH drugs unless severe.'
+                ],
+                extra: 'OSA treatment is key'
+            },
+            group4: {
+                title: 'CTEPH / CTEPD (Group 4)',
+                lines: [
+                    '<span class="highlight">Lifelong anticoagulation</span> (VKA).',
+                    'Surgical: PEA; balloon angioplasty (BPA) for inoperable.',
+                    'Add riociguat or other PH therapies for residual PH.'
+                ],
+                extra: null
+            },
+            group5: {
+                title: 'Unclear / multifactorial (Group 5)',
+                lines: [
+                    '<span class="highlight">Management:</span> Treat underlying disease.',
+                    'Limited evidence; expert PH center.',
+                    'Supportive care.'
+                ],
+                extra: null
+            }
+        };
+
+        function updateTreatment(groupKey) {
+            const data = treatmentMap[groupKey] || treatmentMap.group1;
+            let html = `<h4><i class="fas fa-prescription-bottle"></i> ${data.title}</h4>`;
+            data.lines.forEach(line => { html += `<p>${line}</p>`; });
+            if (data.extra) {
+                html += `<p class="risk-tag"><i class="fas fa-arrow-right"></i> ${data.extra}</p>`;
+            }
+            display.innerHTML = html;
+        }
+
+        select.addEventListener('change', function() { updateTreatment(this.value); });
+        updateTreatment(select.value);
+    })();
+</script>
+</body>
+</html>
